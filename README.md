@@ -30,9 +30,9 @@ Behind the method, **`OrderPickupExtension`** adds the collect fulfilment layer 
   (date fields + the store-profile pickup location) when `silvershop-suite/order-admin` is not driving it;
 - when `ReadyForPickup` transitions from empty to set, a **ready-for-pickup email** is sent once.
 
-The **`ReadyForPickupEmail`** is self-contained (its own inline-safe `<style>`, so the module installs on
-core 6.1 without the 6.2 email shell) and stamps two headers an optional `silvershop-suite/notification-log`
-records with zero coupling:
+The **`ReadyForPickupEmail`** uses core's shared email shell (`OrderEmailHeader` / `OrderEmailFooter`), so it has
+the same header, footer and look as the other shop emails, and stamps two headers an optional
+`silvershop-suite/notification-log` records with zero coupling:
 
 ```
 X-SilverShop-Order-ID: {OrderID}
@@ -50,7 +50,7 @@ Then run `dev/build?flush=all`. In **Settings → Shipping methods** add a *Pick
 checkout shipping-method list; selecting it suppresses the shipping address and places the order as a collect
 order.
 
-Requires `silvershop/core ^6` and `silvershop/shipping`. Optional integrations (auto-detected):
+Requires `silvershop/core ^6.2` and `silvershop/shipping`. Optional integrations (auto-detected):
 
 | Module | What it adds |
 |---|---|

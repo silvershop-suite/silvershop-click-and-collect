@@ -18,8 +18,8 @@ use Throwable;
  * Builds + sends the ready-for-pickup email: the customer is told their click & collect order is ready to be
  * picked up in store.
  *
- * Self-contained styling (its own `<style>` block, inline-safe) — it deliberately does NOT `<% include %>`
- * the core email shell, which needs silvershop/core 6.2.0, so the module stays installable on core 6.1.
+ * The template rides core's shared email shell (OrderEmailHeader / OrderEmailFooter, core 6.2), so the email has
+ * the same header, footer and look as the other shop emails.
  *
  * It stamps two headers so an optional `silvershop-suite/notification-log` can record the send with zero coupling
  * (the log only READS headers):
